@@ -1,5 +1,49 @@
 [
   {
+    "id": "entry-1795963929474-165",
+    "customerName": "Walk-in Customer",
+    "serviceType": "Fan repair & capacitor change",
+    "amount": 1500,
+    "status": "paid",
+    "phone": "+91 98765 43210",
+    "notes": "Logged via HisabVoice voice command.",
+    "createdAt": "2026-11-29T14:52:09.475Z",
+    "updatedAt": "2026-11-29T14:52:09.475Z"
+  },
+  {
+    "id": "entry-1795963841519-149",
+    "customerName": "Sharma Ji",
+    "serviceType": "AC gas refill & service",
+    "amount": 1200,
+    "status": "paid",
+    "phone": "+91 98765 43210",
+    "notes": "Logged via HisabVoice voice command.",
+    "createdAt": "2026-11-29T14:50:41.519Z",
+    "updatedAt": "2026-11-29T14:52:12.610Z"
+  },
+  {
+    "id": "entry-1795963831705-956",
+    "customerName": "Anita Aunty",
+    "serviceType": "Plumbing & pipe leakage repair",
+    "amount": 450,
+    "status": "paid",
+    "phone": "+91 98765 43210",
+    "notes": "Logged via HisabVoice voice command.",
+    "createdAt": "2026-11-29T14:50:31.705Z",
+    "updatedAt": "2026-11-29T14:50:31.705Z"
+  },
+  {
+    "id": "entry-1795963799813-856",
+    "customerName": "Walk-in Customer",
+    "serviceType": "General Service & Maintenance",
+    "amount": 500,
+    "status": "pending",
+    "phone": "+91 9390251811",
+    "notes": "Logged via HisabVoice voice command.",
+    "createdAt": "2026-11-29T14:49:59.813Z",
+    "updatedAt": "2026-11-29T14:49:59.813Z"
+  },
+  {
     "id": "entry-1732890001",
     "customerName": "Sharma ji",
     "serviceType": "AC gas refill & coil cleaning",
