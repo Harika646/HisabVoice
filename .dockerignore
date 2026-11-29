@@ -1,0 +1,7 @@
+node_modules
+.env
+.git
+.gitignore
+README.md
+PITCH_DECK_CONTENT.md
+npm-debug.log

@@ -1,0 +1,26 @@
+{
+  "name": "hisabvoice",
+  "version": "1.0.0",
+  "description": "HisabVoice - Mobile-first, voice-first digital ledger & billing for Indian service technicians",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "voice-first",
+    "ledger",
+    "billing",
+    "hinglish",
+    "bharat",
+    "technicians",
+    "khata",
+    "upi"
+  ],
+  "author": "HisabVoice Team",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "entry-1732890001",
+    "customerName": "Sharma ji",
+    "serviceType": "AC gas refill & coil cleaning",
+    "amount": 1200,
+    "status": "pending",
+    "phone": "+91 98765 43210",
+    "notes": "Split AC cooling issue resolved. Payment promised by evening.",
+    "createdAt": "2026-11-29T10:15:00.000Z",
+    "updatedAt": "2026-11-29T10:15:00.000Z"
+  },
+  {
+    "id": "entry-1732890002",
+    "customerName": "Ravi Kumar",
+    "serviceType": "Switchboard rewiring & MCB replacement",
+    "amount": 800,
+    "status": "paid",
+    "phone": "+91 98111 22334",
+    "notes": "Paid via Google Pay directly on site.",
+    "createdAt": "2026-11-29T11:45:00.000Z",
+    "updatedAt": "2026-11-29T11:45:00.000Z"
+  },
+  {
+    "id": "entry-1732890003",
+    "customerName": "Verma ji (Sector 4)",
+    "serviceType": "Inverter PCB card repair & battery check",
+    "amount": 2500,
+    "status": "pending",
+    "phone": "+91 99223 34455",
+    "notes": "Card re-soldered and fitted. Bill submitted to security guard.",
+    "createdAt": "2026-11-28T16:20:00.000Z",
+    "updatedAt": "2026-11-28T16:20:00.000Z"
+  },
+  {
+    "id": "entry-1732890004",
+    "customerName": "Anita aunty",
+    "serviceType": "Kitchen sink pipe leakage fix & washer change",
+    "amount": 450,
+    "status": "paid",
+    "phone": "+91 97654 32109",
+    "notes": "Cash received on completion.",
+    "createdAt": "2026-11-29T14:10:00.000Z",
+    "updatedAt": "2026-11-29T14:10:00.000Z"
+  },
+  {
+    "id": "entry-1732890005",
+    "customerName": "Gupta Electricals",
+    "serviceType": "Stabilizer earthing check & phase balancing",
+    "amount": 1800,
+    "status": "paid",
+    "phone": "+91 98334 55667",
+    "notes": "Transferred via Paytm merchant QR.",
+    "createdAt": "2026-11-27T18:00:00.000Z",
+    "updatedAt": "2026-11-27T18:00:00.000Z"
+  },
+  {
+    "id": "entry-1732890006",
+    "customerName": "Deepak Saini",
+    "serviceType": "Ceiling fan capacitor & bearing replacement",
+    "amount": 350,
+    "status": "pending",
+    "phone": "+91 98450 12345",
+    "notes": "Fan running smoothly. WhatsApp reminder scheduled.",
+    "createdAt": "2026-11-28T11:00:00.000Z",
+    "updatedAt": "2026-11-28T11:00:00.000Z"
+  }
+]

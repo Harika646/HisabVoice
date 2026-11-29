@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>HisabVoice - Voice-First Ledger & Billing for Bharat Technicians</title>
+  <meta name="description" content="Mobile-first, voice-first digital ledger & billing application for Indian AC mechanics, plumbers, electricians, and small shopkeepers.">
+  <meta name="theme-color" content="#0F766E">
+  
+  <!-- Google Fonts: Inter & Outfit for modern, clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons for crisp UI icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Mobile App Wrapper Container -->
+  <div class="app-container">
+    
+    <!-- Top Navigation & Status Bar -->
+    <header class="app-header">
+      <div class="brand-row">
+        <div class="brand-title">
+          <div class="logo-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+          <div class="brand-text">
+            <h1>Hisab<span>Voice</span></h1>
+            <span class="tagline">Bharat Technicians Khata</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="status-pill online" title="Zero API Keys Required - Local Ready">
+            <span class="pulse-dot"></span>
+            <span>Local Offline Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Noisy Street Mode Toggle Banner -->
+      <div class="noisy-mode-bar">
+        <div class="noisy-info">
+          <i class="fa-solid fa-volume-high"></i>
+          <div>
+            <strong>Noisy Street Mode</strong>
+            <p>Catches confused amounts & asks quick audio clarifications</p>
+          </div>
+        </div>
+        <label class="switch" for="noisyStreetToggle">
+          <input type="checkbox" id="noisyStreetToggle">
+          <span class="slider round"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Summary Dashboard: 3 High-Contrast Cards -->
+      <section class="summary-dashboard" aria-label="Khata Overview Summary">
+        <div class="stat-card earnings-card">
+          <div class="stat-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+          <div class="stat-content">
+            <span class="stat-label">Today's Earnings</span>
+            <span class="stat-value" id="todayEarnings">₹0</span>
+            <span class="stat-subtext"><i class="fa-solid fa-arrow-trend-up"></i> Cash & UPI received</span>
+          </div>
+        </div>
+
+        <div class="stat-card pending-card">
+          <div class="stat-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <div class="stat-content">
+            <span class="stat-label">Pending Khata</span>
+            <span class="stat-value" id="pendingPayments">₹0</span>
+            <span class="stat-subtext"><i class="fa-solid fa-circle-exclamation"></i> Due from customers</span>
+          </div>
+        </div>
+
+        <div class="stat-card jobs-card">
+          <div class="stat-icon"><i class="fa-solid fa-wrench"></i></div>
+          <div class="stat-content">
+            <span class="stat-label">Jobs Done</span>
+            <span class="stat-value" id="completedJobs">0</span>
+            <span class="stat-subtext"><i class="fa-solid fa-circle-check"></i> Total logged tasks</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick-Test Hinglish/English Voice Chips -->
+      <section class="voice-chips-section">
+        <div class="section-header">
+          <span class="section-title"><i class="fa-solid fa-wand-magic-sparkles"></i> 1-Tap Hinglish Voice Commands</span>
+          <span class="section-badge">Try It</span>
+        </div>
+        <div class="chips-scroll">
+          <button class="voice-chip" data-cmd="Log 1,200 rupees AC gas refill for Sharma ji, pending">
+            <i class="fa-solid fa-bolt"></i> "Log ₹1,200 AC gas refill for Sharma ji, pending"
+          </button>
+          <button class="voice-chip" data-cmd="Add 800 rupees wiring repair for Ravi, paid">
+            <i class="fa-solid fa-bolt"></i> "Add ₹800 wiring repair for Ravi, paid"
+          </button>
+          <button class="voice-chip" data-cmd="Mark Sharma ji paid">
+            <i class="fa-solid fa-check-double"></i> "Mark Sharma ji paid"
+          </button>
+          <button class="voice-chip" data-cmd="₹2,500 inverter PCB repair for Verma ji, pending">
+            <i class="fa-solid fa-bolt"></i> "₹2,500 inverter PCB for Verma ji, pending"
+          </button>
+          <button class="voice-chip" data-cmd="Plumbing leakage fix 450 rupees pending from Anita aunty">
+            <i class="fa-solid fa-bolt"></i> "Plumbing fix 450 rupees for Anita aunty, pending"
+          </button>
+          <button class="voice-chip" data-cmd="Log 1200 or 1500 for fan repair, pending">
+            <i class="fa-solid fa-headphones"></i> "Log 1200 or 1500 for fan repair (Test Ambiguity)"
+          </button>
+        </div>
+      </section>
+
+      <!-- Live Speech Dictation Transcript Box (Visible while listening) -->
+      <section class="live-transcription-card" id="liveTranscriptionBox" style="display: none;">
+        <div class="live-indicator">
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span>Listening to spoken Hinglish...</span>
+        </div>
+        <p class="transcript-text" id="liveTranscriptText">Speak now: "Sharma ji AC service 1200 rupees pending..."</p>
+      </section>
+
+      <!-- Khata Feed Header & Filter Tabs -->
+      <section class="khata-section">
+        <div class="khata-header">
+          <div class="khata-title-group">
+            <h2>Customer Ledger Feed</h2>
+            <span class="count-pill" id="totalEntriesCount">0 records</span>
+          </div>
+
+          <div class="filter-tabs" role="tablist">
+            <button class="tab-btn active" data-filter="all" role="tab">All (<span id="allCount">0</span>)</button>
+            <button class="tab-btn" data-filter="pending" role="tab">Pending (<span id="pendingCount">0</span>)</button>
+            <button class="tab-btn" data-filter="paid" role="tab">Paid (<span id="paidCount">0</span>)</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Feed List -->
+        <div class="khata-feed" id="khataFeed" aria-live="polite">
+          <div class="loading-state">
+            <i class="fa-solid fa-spinner fa-spin"></i> Loading khata ledger...
+          </div>
+        </div>
+      </section>
+      
+    </main>
+
+    <!-- Bottom Voice Interaction Hub (Docked) -->
+    <footer class="voice-hub-dock">
+      <div class="dock-backdrop"></div>
+      <div class="dock-content">
+        <div class="voice-instruction" id="voiceInstruction">
+          Tap microphone & speak in Hindi / English / Hinglish
+        </div>
+
+        <!-- Big Floating Microphone Button with Pulsing Waveform -->
+        <div class="mic-button-wrapper">
+          <div class="pulse-ring ring-1"></div>
+          <div class="pulse-ring ring-2"></div>
+          <div class="pulse-ring ring-3"></div>
+          <button class="mic-btn" id="micBtn" aria-label="Start Voice Dictation" title="Speak to log a job or payment">
+            <i class="fa-solid fa-microphone"></i>
+          </button>
+        </div>
+
+        <div class="audio-feedback-status" id="audioFeedbackStatus">
+          <i class="fa-solid fa-volume-low"></i> Audio confirmation ready
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 1: STEP-BY-STEP VOICE CONFIRMATION MODAL -->
+  <!-- ========================================================================= -->
+  <div class="modal-overlay" id="confirmModal" style="display: none;" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-icon teal"><i class="fa-solid fa-clipboard-check"></i></div>
+          <div>
+            <h3>Confirm Voice Log</h3>
+            <p class="modal-subtitle">Verify details before adding to ledger</p>
+          </div>
+        </div>
+        <button class="close-btn" id="closeConfirmModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="voice-detected-banner">
+        <i class="fa-solid fa-quote-left"></i>
+        <span id="detectedTranscriptDisplay">"Log 1,200 rupees AC gas refill for Sharma ji, pending"</span>
+      </div>
+
+      <form id="confirmEntryForm" class="entry-confirm-form">
+        <div class="form-group">
+          <label for="formCustomerName"><i class="fa-solid fa-user"></i> Customer Name</label>
+          <input type="text" id="formCustomerName" required placeholder="e.g. Sharma ji">
+        </div>
+
+        <div class="form-group">
+          <label for="formServiceType"><i class="fa-solid fa-screwdriver-wrench"></i> Service / Job</label>
+          <input type="text" id="formServiceType" required placeholder="e.g. AC gas refill">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="formAmount"><i class="fa-solid fa-indian-rupee-sign"></i> Amount (₹)</label>
+            <input type="number" id="formAmount" required min="1" placeholder="1200">
+          </div>
+
+          <div class="form-group">
+            <label for="formStatus"><i class="fa-solid fa-tag"></i> Payment Status</label>
+            <select id="formStatus">
+              <option value="pending">Pending (Udhaar / Baaki)</option>
+              <option value="paid">Paid (Cash / UPI)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="formPhone"><i class="fa-brands fa-whatsapp"></i> Customer WhatsApp Phone</label>
+          <input type="text" id="formPhone" value="+91 98765 43210" placeholder="+91 98765 00000">
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelConfirmBtn">Discard</button>
+          <button type="submit" class="btn btn-primary" id="saveConfirmBtn">
+            <i class="fa-solid fa-check"></i> Confirm & Save to Khata
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 2: NOISY STREET AMBIGUITY RESOLUTION MODAL -->
+  <!-- ========================================================================= -->
+  <div class="modal-overlay" id="ambiguityModal" style="display: none;" role="dialog" aria-modal="true">
+    <div class="modal-card ambiguity-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-icon amber"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div>
+            <h3>Street Noise Clarification</h3>
+            <p class="modal-subtitle">Ambiguous amount detected from audio</p>
+          </div>
+        </div>
+        <button class="close-btn" id="closeAmbiguityModalBtn">&times;</button>
+      </div>
+
+      <div class="ambiguity-content">
+        <p class="clarification-question" id="ambiguityQuestion">
+          Did you say <strong>₹1,200</strong> or <strong>₹1,500</strong>?
+        </p>
+
+        <p class="clarification-hint">
+          Background vehicle horn or market chatter was heard. Tap the correct amount:
+        </p>
+
+        <div class="clarification-options" id="ambiguityOptionsContainer">
+          <!-- Dynamic correction pills rendered here e.g. ₹1,200 or ₹1,500 -->
+        </div>
+
+        <div class="manual-fallback-input">
+          <span>Or type exact amount:</span>
+          <div class="input-inline">
+            <span class="currency-prefix">₹</span>
+            <input type="number" id="manualClarifyInput" placeholder="Enter amount">
+            <button type="button" class="btn btn-sm btn-primary" id="confirmManualClarifyBtn">Apply</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 3: ONE-TAP WHATSAPP REMINDER & UPI MODAL -->
+  <!-- ========================================================================= -->
+  <div class="modal-overlay" id="whatsappModal" style="display: none;" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-icon green"><i class="fa-brands fa-whatsapp"></i></div>
+          <div>
+            <h3>Send Payment Reminder</h3>
+            <p class="modal-subtitle">Polite Hinglish reminder with instant UPI link</p>
+          </div>
+        </div>
+        <button class="close-btn" id="closeWhatsappModalBtn">&times;</button>
+      </div>
+
+      <div class="whatsapp-preview-box">
+        <div class="wa-bubble">
+          <p id="whatsappMessageContent">
+            Namaste Sharma ji, this is a gentle reminder regarding ₹1,200 due for AC gas refill & coil cleaning. Kindly clear via UPI when convenient. Thank you!
+          </p>
+          <div class="upi-link-preview">
+            <i class="fa-solid fa-qrcode"></i>
+            <span id="upiLinkText">upi://pay?pa=technician@upi&pn=HisabVoice&am=1200&cu=INR</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions-stacked">
+        <a href="#" target="_blank" class="btn btn-whatsapp" id="openWhatsAppBtn">
+          <i class="fa-brands fa-whatsapp"></i> Open in WhatsApp
+        </a>
+        <button type="button" class="btn btn-outline" id="copyReminderBtn">
+          <i class="fa-regular fa-copy"></i> Copy Message & UPI Link
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Notification -->
+  <div class="toast-notification" id="toastNotification">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">Success</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
