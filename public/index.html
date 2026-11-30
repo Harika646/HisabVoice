@@ -327,6 +327,12 @@
     <span id="toastMessage">Success</span>
   </div>
 
+  <!-- Vercel Speed Insights -->
+  <script type="module">
+    import { injectSpeedInsights } from '/speed-insights/index.mjs';
+    injectSpeedInsights();
+  </script>
+
   <script src="app.js"></script>
 </body>
 </html>

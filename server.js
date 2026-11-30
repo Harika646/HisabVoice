@@ -21,6 +21,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Serve Vercel Speed Insights module
+app.use('/speed-insights', express.static(path.join(__dirname, 'node_modules/@vercel/speed-insights/dist')));
+
 // Ensure data directory and ledger file exist
 function initStorage() {
   if (!fs.existsSync(DATA_DIR)) {
